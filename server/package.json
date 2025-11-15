@@ -1,0 +1,23 @@
+{
+    "name": "server",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "set NODE_OPTIONS=--experimental-vm-modules && jest --runInBand",
+        "dev": "node ./index.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "dependencies": {
+        "cors": "^2.8.5",
+        "express": "^5.1.0",
+        "read-excel-file": "^6.0.1"
+    },
+    "devDependencies": {
+        "jest": "^30.2.0",
+        "supertest": "^7.1.4"
+    }
+}
