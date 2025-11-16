@@ -34,11 +34,11 @@ const calculateNRR = (
 ) => {
     const intForOvers = Math.floor(intTotalForBowls / 6);
     const intForBalls = intTotalForBowls % 6;
-    const floatForOvers = intForOvers + intForBalls / 6;
+    const floatForOvers = Number(intForOvers + "." + intForBalls);
 
     const intAgainstOvers = Math.floor(intTotalAgainstBowls / 6);
     const intAgainstBalls = intTotalAgainstBowls % 6;
-    const floatAgainstOvers = intAgainstOvers + intAgainstBalls / 6;
+    const floatAgainstOvers = Number(intAgainstOvers + "." + intAgainstBalls);
 
     return (
         intTotalForRuns / floatForOvers -

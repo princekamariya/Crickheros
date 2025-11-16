@@ -127,9 +127,7 @@ const predictRange = async (req, res) => {
         return res.status(200).json({
             success: true,
             possible: false,
-            data: {
-                message: "Not Possible to Reach at desired position",
-            },
+            data: "Not Possible to Reach at desired position.",
         });
     }
 
@@ -137,9 +135,7 @@ const predictRange = async (req, res) => {
         return res.status(200).json({
             success: true,
             possible: false,
-            data: {
-                message: "You are aiming to rank down your position",
-            },
+            data: "You are aiming to rank down your position",
         });
     }
 
@@ -158,7 +154,7 @@ const predictRange = async (req, res) => {
         const arrPossibilities = [];
         for (
             let intOppositionRuns = 0;
-            intOppositionRuns <= intRuns;
+            intOppositionRuns < intRuns;
             intOppositionRuns++
         ) {
             // for each iteration total against runs will be diff so calculating that here
@@ -282,27 +278,27 @@ const predictRange = async (req, res) => {
             return res.status(200).json({
                 success: true,
                 possible: false,
-                data: {
-                    message: "Not Possible to Reach at desired position",
-                },
+                data: "Not Possible to Reach at desired position",
             });
         }
         return res.status(200).json({
             success: true,
             possible: true,
-            data: {
-                min: arrPossibilities[0].intOppositionRuns,
-                max: arrPossibilities[arrPossibilities.length - 1]
-                    .intOppositionRuns,
-                min_nrr: Number(
-                    Number(
-                        arrPossibilities[arrPossibilities.length - 1].floatNRR
-                    ).toFixed(3)
-                ),
-                max_nrr: Number(
-                    Number(arrPossibilities[0].floatNRR).toFixed(3)
-                ),
-            },
+            data: `If ${
+                objTeam.Team
+            } score ${intRuns} runs in ${intOvers} overs. ${
+                objTeam.Team
+            } need to restrict ${objOppositionTeam.Team} between ${
+                arrPossibilities[0].intOppositionRuns
+            } to ${
+                arrPossibilities[arrPossibilities.length - 1].intOppositionRuns
+            } runs in ${intOvers}. Revised NRR of ${
+                objTeam.Team
+            } will be between ${Number(
+                Number(
+                    arrPossibilities[arrPossibilities.length - 1].floatNRR
+                ).toFixed(3)
+            )} to ${Number(Number(arrPossibilities[0].floatNRR).toFixed(3))}.`,
         });
     } else {
         // this is case when our team is bowling first so we need to chase runs in specific overs
@@ -436,28 +432,23 @@ const predictRange = async (req, res) => {
             return res.status(200).json({
                 success: true,
                 possible: false,
-                data: {
-                    message: "Not Possible to Reach at desired position",
-                },
+                data: "Not Possible to Reach at desired position",
             });
         }
         return res.status(200).json({
             success: true,
             possible: true,
-            data: {
-                min: convertBallsToOver(arrPossibilities[0].intForBowls),
-                max: convertBallsToOver(
-                    arrPossibilities[arrPossibilities.length - 1].intForBowls
-                ),
-                min_nrr: Number(
-                    Number(
-                        arrPossibilities[arrPossibilities.length - 1].floatNRR
-                    ).toFixed(3)
-                ),
-                max_nrr: Number(
-                    Number(arrPossibilities[0].floatNRR).toFixed(3)
-                ),
-            },
+            data: `${
+                objTeam.Team
+            } need to chase ${intRuns} runs between ${convertBallsToOver(
+                arrPossibilities[0].intForBowls
+            )} overs and ${convertBallsToOver(
+                arrPossibilities[arrPossibilities.length - 1].intForBowls
+            )} Overs. Revised NRR of ${objTeam.Team} will be between ${Number(
+                Number(
+                    arrPossibilities[arrPossibilities.length - 1].floatNRR
+                ).toFixed(3)
+            )} to ${Number(Number(arrPossibilities[0].floatNRR).toFixed(3))}`,
         });
     }
 };

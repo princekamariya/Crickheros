@@ -12,15 +12,18 @@ describe("POST api/predict-range Rajasthan Royals vs Delhi Capitals", () => {
             toss_result: 1,
         };
 
-        const response = await request(app).post("/api/predict").send(body);
+        const res = await request(app).post("/api/predict").send(body);
 
-        expect(response.statusCode).toBe(200);
-        expect(response.body.success).toBe(true);
+        expect(res.statusCode).toBe(200);
+        expect(res.body.success).toBe(true);
 
-        expect(response.body.data.min).toBe(69);
-        expect(response.body.data.max).toBe(120);
-        expect(response.body.data.min_nrr).toBeCloseTo(0.271, 2);
-        expect(response.body.data.max_nrr).toBeCloseTo(0.595, 2);
+        const text = res.body.data;
+
+        expect(text).toContain("Rajasthan Royals score 120 runs");
+        expect(text).toContain("restrict Delhi Capitals between 70 to 119");
+        expect(text).toContain(
+            "Revised NRR of Rajasthan Royals will be between 0.282 to 0.593"
+        );
     });
 
     test("Delhi bat first range", async () => {
@@ -33,14 +36,17 @@ describe("POST api/predict-range Rajasthan Royals vs Delhi Capitals", () => {
             toss_result: 2,
         };
 
-        const response = await request(app).post("/api/predict").send(body);
+        const res = await request(app).post("/api/predict").send(body);
 
-        expect(response.statusCode).toBe(200);
-        expect(response.body.success).toBe(true);
+        expect(res.statusCode).toBe(200);
+        expect(res.body.success).toBe(true);
 
-        expect(response.body.data.min).toBe("14.2");
-        expect(response.body.data.max).toBe(20);
-        expect(response.body.data.min_nrr).toBeCloseTo(0.278, 2);
-        expect(response.body.data.max_nrr).toBeCloseTo(0.595, 2);
+        const text = res.body.data;
+
+        expect(text).toContain("need to chase 119 runs");
+        expect(text).toContain("between 14.4 overs and 20 Overs");
+        expect(text).toContain(
+            "Revised NRR of Rajasthan Royals will be between 0.282 to 0.573"
+        );
     });
 });

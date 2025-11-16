@@ -14,7 +14,7 @@ const Predict = () => {
     });
     const [result, setResult] = useState(null);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(""); 
+    const [error, setError] = useState("");
 
     useEffect(() => {
         const fetchListing = async () => {
@@ -199,27 +199,12 @@ const Predict = () => {
                 {result && (
                     <div className="mt-6 p-4 bg-gray-100 rounded">
                         {result.success ? (
-                            result.possible === false ? (
-                                <p className="font-semibold">
-                                    {result.data.message}
-                                </p>
-                            ) : (
-                                <div>
-                                    <h3 className="text-lg font-bold mb-2">
-                                        Prediction
-                                    </h3>
-                                    <p>
-                                        <strong>Range:</strong>{" "}
-                                        {result.data.min} -{" "}
-                                        {result.data.max}
-                                    </p>
-                                    <p>
-                                        <strong>Net RR Range:</strong>{" "}
-                                        {result.data.min_nrr} -{" "}
-                                        {result.data.max_nrr}
-                                    </p>
-                                </div>
-                            )
+                            <div>
+                                <h3 className="text-lg font-bold mb-2">
+                                    Prediction
+                                </h3>
+                                <p className="font-semibold">{result.data}</p>
+                            </div>
                         ) : (
                             <p className="text-red-500 font-semibold">
                                 Something went wrong server side
